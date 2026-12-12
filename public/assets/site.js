@@ -14,13 +14,24 @@
     timer = setTimeout(function () { toast.hidden = true; }, 4000);
   }
   document.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-copy], a[href^="mailto:"]');
+    var el = e.target.closest('a[href^="mailto:"]');
     if (!el) return;
-    var address = el.dataset.copy || el.getAttribute('href').slice(7).split('?')[0];
+    var address = el.getAttribute('href').slice(7).split('?')[0];
     function show() { say((zh ? '邮箱：' : 'Email us at ') + address); }
     if (!navigator.clipboard) return show();
     navigator.clipboard.writeText(address).then(function () {
       say((zh ? '已复制：' : 'Copied: ') + address);
     }, show);
   });
+})();
+
+// The invite button opens the mail app on phones and tablets, and Gmail on computers,
+// where a mail app often isn't set up.
+(function () {
+  var link = document.getElementById('invite');
+  var touch = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+  if (!link || touch) return;
+  link.href = link.dataset.gmail;
+  link.target = '_blank';
+  link.rel = 'noopener';
 })();

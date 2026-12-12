@@ -106,10 +106,4 @@ footer .fine { width: 100%; font-size: 13px; }
   nav.links { display: none; }
 }
 
-/* Beta invite */
-.invite-panel { margin-top: 18px; padding: 20px 24px; max-width: 560px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
-.invite-panel p { margin: 0 0 14px; color: var(--text); }
-.invite-panel p:last-child { margin: 0; }
-.invite-panel .addr, .invite-panel .ways { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.invite-panel .btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 16px; cursor: pointer; }
 .toast { position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); z-index: 20; padding: 12px 20px; border-radius: 999px; background: var(--text); color: var(--bg); font-size: 15px; font-weight: 600; }
