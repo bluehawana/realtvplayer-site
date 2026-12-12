@@ -81,18 +81,15 @@
         <h2>Join the beta</h2>
         <p class="sub">RealTV Player is in TestFlight while I polish it. Send the email address you use for your Apple ID and I'll add you as a tester. You'll get an invite from Apple's TestFlight app for iPhone, iPad, Apple TV and Mac.</p>
         
-        <details class="invite">
-          <summary class="btn">Ask for an invite</summary>
-          <div class="invite-panel">
-            <p>Send me the email address you use for your Apple ID. Open a ready-made email in:</p>
+        <div class="invite-panel">
+            <p>Ask for an invite with:</p>
             <p class="ways">
               <a class="btn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info@realtvplayer.app&amp;su=RealTV%20Player%20beta&amp;body=Please%20add%20me%20to%20the%20beta.%20My%20Apple%20ID%20email%3A%20">Gmail</a>
               <a class="btn" target="_blank" rel="noopener" href="https://outlook.live.com/mail/0/deeplink/compose?to=info@realtvplayer.app&amp;subject=RealTV%20Player%20beta&amp;body=Please%20add%20me%20to%20the%20beta.%20My%20Apple%20ID%20email%3A%20">Outlook</a>
               <a class="btn ghost" href="mailto:info@realtvplayer.app?subject=RealTV%20Player%20beta&amp;body=Please%20add%20me%20to%20the%20beta.%20My%20Apple%20ID%20email%3A%20">Mail app</a>
             </p>
-            <p class="addr"><strong>info@realtvplayer.app</strong> <button type="button" class="btn ghost" data-copy="info@realtvplayer.app" data-done="Copied">Copy address</button></p>
+            <p class="addr"><strong>info@realtvplayer.app</strong> <button type="button" class="btn ghost" data-copy="info@realtvplayer.app">Copy address</button></p>
           </div>
-        </details>
       </div>
     </section>
 
@@ -129,18 +126,6 @@
       <div class="fine">© 2026 RealTV Player. RealTV Player provides no content and is not affiliated with RealNetworks or any content provider. Apple, Apple TV, iPhone, iPad, Mac and iCloud are trademarks of Apple Inc.</div>
     </div>
   </footer>
-  <script>
-    document.querySelectorAll('[data-copy]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var address = b.previousElementSibling, label = b.textContent;
-        function select() { getSelection().selectAllChildren(address); }
-        if (!navigator.clipboard) return select();
-        navigator.clipboard.writeText(b.dataset.copy).then(function () {
-          b.textContent = b.dataset.done;
-          setTimeout(function () { b.textContent = label; }, 2000);
-        }, select);
-      });
-    });
-  </script>
+  <script src="/assets/site.js" defer></script>
 </body>
 </html>
